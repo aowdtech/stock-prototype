@@ -84,16 +84,16 @@
 
 ## Phase 5 — Counts
 
-- [ ] Count session list, create page, count screen, review page
-- [ ] New session snapshots `StockOnHand` correctly
-- [ ] Blind toggle hides systemQty in counter UI
-- [ ] Variance >5% or >฿1,000 flags `needsRecount`
-- [ ] Manager review shows variances grouped by recount-needed
-- [ ] Approving session creates Adjustment + AdjustmentLines + posts movements
-- [ ] Rejected lines don't create movements
-- [ ] Standalone Adjustment works through same approval flow
-- [ ] Adjustment requires note (min 20 chars) before submission
-- [ ] Lint + typecheck pass
+- [x] Count session list, create page, count screen, review page
+- [x] New session snapshots `StockOnHand` correctly
+- [x] Blind toggle hides systemQty in counter UI
+- [x] Variance >5% or >฿1,000 flags `needsRecount`
+- [x] Manager review shows variances grouped by recount-needed
+- [x] Approving session creates Adjustment + AdjustmentLines + posts movements
+- [x] Rejected lines don't create movements
+- [x] Standalone Adjustment works through same approval flow
+- [x] Adjustment requires note (min 20 chars) before submission
+- [x] Lint + typecheck pass
 - [ ] **Committed & pushed:** branch `feat/phase-5-counts`
 
 ---
