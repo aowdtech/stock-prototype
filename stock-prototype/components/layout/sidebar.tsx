@@ -16,6 +16,7 @@ import {
   Scale,
   ClipboardList,
   AlertTriangle,
+  ShoppingCart,
   ShieldAlert,
   FileText,
   CheckCircle2,
@@ -68,6 +69,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: 'Stock Count', href: '/counts', icon: ClipboardList },
       { label: 'Alerts', href: '/alerts', icon: AlertTriangle },
+      { label: 'PO Suggestions', href: '/alerts/po-suggestions', icon: ShoppingCart },
       { label: 'Recall', href: '/recall', icon: ShieldAlert },
       { label: 'Reports', href: '/reports', icon: FileText },
     ],

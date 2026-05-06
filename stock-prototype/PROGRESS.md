@@ -100,15 +100,15 @@
 
 ## Phase 6 — Alerts & Recall
 
-- [ ] PO Suggestions page — grouped by supplier, with CSV export
-- [ ] PO Suggestion CSV correct and downloadable
-- [ ] Recall list, create form (Manager), detail page with lot trace
-- [ ] Initiating recall: sets `Lot.status = RECALLED` + creates RecallTrace per branch
-- [ ] Recalled lots excluded from FEFO suggestions
-- [ ] Lot trace returns upstream (supplier/receipt), current (per-branch qty), downstream (issued)
-- [ ] Resolving recall sets status RESOLVED + records resolver + note
-- [ ] Lint + typecheck pass
-- [ ] **Committed & pushed:** branch `feat/phase-6-alerts-recall`
+- [x] PO Suggestions page — grouped by supplier, with CSV export
+- [x] PO Suggestion CSV correct and downloadable
+- [x] Recall list, create form (Manager), detail page with lot trace
+- [x] Initiating recall: sets `Lot.status = RECALLED` + creates RecallTrace per branch
+- [x] Recalled lots excluded from FEFO suggestions
+- [x] Lot trace returns upstream (supplier/receipt), current (per-branch qty), downstream (issued)
+- [x] Resolving recall sets status RESOLVED + records resolver + note
+- [x] Lint + typecheck pass
+- [x] **Committed & pushed:** branch `feat/phase-6-alerts-recall`
 
 ---
 
