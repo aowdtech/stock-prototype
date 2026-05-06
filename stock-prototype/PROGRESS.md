@@ -7,20 +7,20 @@
 
 ## Phase 1 — Foundation
 
-- [ ] Next.js 15 project initialized (TypeScript strict)
-- [ ] shadcn/ui + Tailwind v4 installed and configured
-- [ ] Prisma schema matches `docs/specs/01-domain-model.md` — migration runs clean
-- [ ] `pnpm db:reset` seeds: 4 branches, 32 items, 5 users, reorder rules, 12wk movements
-- [ ] Mock auth: `lib/auth.ts` reads `wind_stock_session` cookie
-- [ ] Layout shell: Sidebar + Topbar render
-- [ ] `/login` — user picker, sets cookie, redirects to `/dashboard`
-- [ ] `/logout` — clears cookie, redirects to `/login`
-- [ ] `/dashboard` — placeholder "Phase 1 — shell ready"
-- [ ] Manager sees Approvals badge + Settings in sidebar; Officer does not
-- [ ] Officer's topbar shows branch locked (no switcher)
-- [ ] `pnpm dev` starts without errors
-- [ ] Lint + typecheck pass
-- [ ] **Committed & pushed:** branch `feat/phase-1-foundation`
+- [x] Next.js 15 project initialized (TypeScript strict)
+- [x] shadcn/ui + Tailwind v4 installed and configured
+- [x] Prisma schema matches `specs/01-domain-model.md` — db push runs clean (MariaDB)
+- [x] `pnpm db:seed` seeds: 4 branches, 32 items, 5 users, reorder rules, lots, current stock state
+- [x] Mock auth: `lib/auth.ts` reads `wind_stock_session` cookie
+- [x] Layout shell: Sidebar + Topbar render
+- [x] `/login` — user picker, sets cookie, redirects to `/dashboard`
+- [x] `/logout` — clears cookie, redirects to `/login`
+- [x] `/dashboard` — placeholder "Phase 1 — shell ready"
+- [x] Manager sees Approvals + Settings in sidebar; Officer does not
+- [x] Officer's topbar shows branch locked (no switcher)
+- [x] `pnpm dev` starts without errors
+- [x] TypeScript strict passes (no errors)
+- [x] **Committed & pushed:** main branch (initial scaffold + Phase 1)
 
 ---
 
