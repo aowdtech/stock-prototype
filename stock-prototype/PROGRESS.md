@@ -68,16 +68,16 @@
 
 ## Phase 4 — Transfers
 
-- [ ] Transfer list, create form (Draft), Ship, Receive screen, Detail page
-- [ ] Draft transfer does not affect stock
-- [ ] Shipping deducts from source
-- [ ] Receiving with matching qty completes transfer + adds to destination
-- [ ] Receiving with lower qty triggers DISCREPANCY; partial qty added to destination
-- [ ] source stock + destination stock + in-transit = original total at every state
-- [ ] Manager resolves discrepancy "Lost in transit" → Adjustment auto-created
-- [ ] Destination average cost recalculates correctly on receive
+- [x] Transfer list, create form (Draft), Ship, Receive screen, Detail page
+- [x] Draft transfer does not affect stock
+- [x] Shipping deducts from source
+- [x] Receiving with matching qty completes transfer + adds to destination
+- [x] Receiving with lower qty triggers DISCREPANCY; partial qty added to destination
+- [x] source stock + destination stock + in-transit = original total at every state
+- [x] Manager resolves discrepancy "Lost in transit" → Adjustment auto-created
+- [x] Destination average cost recalculates correctly on receive
 - [ ] Transfer does NOT appear in Accounting Export journal table
-- [ ] Lint + typecheck pass
+- [x] Lint + typecheck pass
 - [ ] **Committed & pushed:** branch `feat/phase-4-transfers`
 
 ---
