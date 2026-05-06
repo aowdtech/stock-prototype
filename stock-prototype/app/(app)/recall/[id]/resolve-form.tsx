@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
@@ -33,13 +34,18 @@ export function ResolveForm({ recallId }: Props) {
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to resolve recall')
+        const msg = json.error?.message ?? 'Failed to resolve recall'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Recall resolved')
       router.refresh()
       setOpen(false)
     } catch {
-      setError('Network error. Please try again.')
+      const msg = 'Network error. Please try again.'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSaving(false)
     }

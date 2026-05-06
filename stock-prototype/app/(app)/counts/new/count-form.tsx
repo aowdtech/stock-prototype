@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 
 interface Props {
@@ -16,7 +17,7 @@ export default function CountForm({ branches, categories, defaultBranchId }: Pro
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
     setSubmitting(true)
     setError(null)
@@ -35,13 +36,18 @@ export default function CountForm({ branches, categories, defaultBranchId }: Pro
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create count session')
+        const msg = json.error?.message ?? 'Failed to create count session'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Count session created')
       router.push(`/counts/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error')
+      const msg = 'Network error'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSubmitting(false)
     }

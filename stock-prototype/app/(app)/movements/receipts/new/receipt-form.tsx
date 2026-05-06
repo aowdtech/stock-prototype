@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { createReceiptSchema, type CreateReceiptInput } from '@/lib/schemas/receipt'
 
@@ -57,13 +58,18 @@ export default function ReceiptForm({ branches, suppliers, items, defaultBranchI
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create receipt')
+        const msg = json.error?.message ?? 'Failed to create receipt'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Receipt posted successfully')
       router.push(`/movements/receipts/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error, please try again')
+      const msg = 'Network error, please try again'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSubmitting(false)
     }

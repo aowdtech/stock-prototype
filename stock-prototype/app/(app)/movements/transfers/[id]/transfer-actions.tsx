@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 
 interface TransferLine {
@@ -36,12 +37,17 @@ export default function TransferActions({ transferId, canShip, canReceive, canCa
       const res = await fetch(`/api/movements/transfers/${transferId}/ship`, { method: 'POST' })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Ship failed')
+        const msg = json.error?.message ?? 'Ship failed'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Transfer shipped — stock deducted from source')
       router.refresh()
     } catch {
-      setError('Network error')
+      const msg = 'Network error'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setLoading(false)
     }
@@ -64,12 +70,17 @@ export default function TransferActions({ transferId, canShip, canReceive, canCa
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Receive failed')
+        const msg = json.error?.message ?? 'Receive failed'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Transfer received successfully')
       router.refresh()
     } catch {
-      setError('Network error')
+      const msg = 'Network error'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setLoading(false)
     }
@@ -83,12 +94,17 @@ export default function TransferActions({ transferId, canShip, canReceive, canCa
       const res = await fetch(`/api/movements/transfers/${transferId}/cancel`, { method: 'POST' })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Cancel failed')
+        const msg = json.error?.message ?? 'Cancel failed'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Transfer cancelled')
       router.refresh()
     } catch {
-      setError('Network error')
+      const msg = 'Network error'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setLoading(false)
     }

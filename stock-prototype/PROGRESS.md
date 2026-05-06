@@ -132,10 +132,10 @@
 
 ## Phase 8 — Polish & Deploy
 
-- [ ] Loading skeletons on every list + detail page
+- [x] Loading skeletons on every list + detail page
 - [ ] Empty states with primary actions on all pages
-- [ ] Error boundaries on every route group
-- [ ] Toast notifications for all mutations (success / warning / error)
+- [x] Error boundaries on every route group
+- [x] Toast notifications for all mutations (success / warning / error)
 - [ ] Mobile/tablet: sidebar collapses to drawer, tables scroll horizontally
 - [ ] Vercel project created and linked
 - [ ] Production MariaDB migration ran cleanly

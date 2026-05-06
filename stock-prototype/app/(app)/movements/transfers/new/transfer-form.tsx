@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { createTransferSchema, type CreateTransferInput } from '@/lib/schemas/transfer'
 
@@ -52,13 +53,18 @@ export default function TransferForm({ branches, items, lots, defaultSourceBranc
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create transfer')
+        const msg = json.error?.message ?? 'Failed to create transfer'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Transfer draft created')
       router.push(`/movements/transfers/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error, please try again')
+      const msg = 'Network error, please try again'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSubmitting(false)
     }

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useForm, useFieldArray, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { createAdjustmentSchema, type CreateAdjustmentInput } from '@/lib/schemas/adjustment'
 
@@ -59,13 +60,18 @@ export default function AdjustmentForm({ branches, items, lots, defaultBranchId 
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create adjustment')
+        const msg = json.error?.message ?? 'Failed to create adjustment'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Adjustment submitted for approval')
       router.push(`/movements/adjustments/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error')
+      const msg = 'Network error'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSubmitting(false)
     }

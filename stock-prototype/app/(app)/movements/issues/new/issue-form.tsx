@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useForm, useFieldArray, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2, Info } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { createIssueSchema, type CreateIssueInput } from '@/lib/schemas/issue'
 
@@ -88,13 +89,18 @@ export default function IssueForm({ branches, items, lots, defaultBranchId }: Pr
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create issue')
+        const msg = json.error?.message ?? 'Failed to create issue'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Issue submitted successfully')
       router.push(`/movements/issues/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error, please try again')
+      const msg = 'Network error, please try again'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSubmitting(false)
     }

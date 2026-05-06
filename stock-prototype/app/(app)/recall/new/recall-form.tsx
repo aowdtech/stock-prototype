@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Plus, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -75,13 +76,18 @@ export function RecallForm({ items }: Props) {
       })
       const json = await res.json()
       if (!json.ok) {
-        setError(json.error?.message ?? 'Failed to create recall')
+        const msg = json.error?.message ?? 'Failed to create recall'
+        setError(msg)
+        toast.error(msg)
         return
       }
+      toast.success('Recall initiated')
       router.push(`/recall/${json.data.id}`)
       router.refresh()
     } catch {
-      setError('Network error. Please try again.')
+      const msg = 'Network error. Please try again.'
+      setError(msg)
+      toast.error(msg)
     } finally {
       setSaving(false)
     }
