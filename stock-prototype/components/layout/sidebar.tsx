@@ -19,6 +19,8 @@ import {
   ShoppingCart,
   ShieldAlert,
   FileText,
+  BookOpen,
+  TrendingDown,
   CheckCircle2,
   Settings,
   ChevronLeft,
@@ -71,7 +73,17 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'Alerts', href: '/alerts', icon: AlertTriangle },
       { label: 'PO Suggestions', href: '/alerts/po-suggestions', icon: ShoppingCart },
       { label: 'Recall', href: '/recall', icon: ShieldAlert },
+    ],
+  },
+  {
+    section: 'REPORTS',
+    managerOnly: true,
+    items: [
       { label: 'Reports', href: '/reports', icon: FileText },
+      { label: 'Accounting Export', href: '/reports/accounting-export', icon: BookOpen, managerOnly: true },
+      { label: 'Valuation', href: '/reports/valuation', icon: Package, managerOnly: true },
+      { label: 'Slow-Moving', href: '/reports/slow-moving', icon: TrendingDown, managerOnly: true },
+      { label: 'Shrinkage', href: '/reports/shrinkage', icon: Scale, managerOnly: true },
     ],
   },
   {

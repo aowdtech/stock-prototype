@@ -114,19 +114,19 @@
 
 ## Phase 7 — Accounting Export
 
-- [ ] `/reports/accounting-export` — month picker, summary cards, journal table, reconciliation
-- [ ] CSV download — UTF-8 with BOM, balanced
-- [ ] Accounting export for May 2026 — sum debits = sum credits
-- [ ] Receipts with VAT → 3-line entries (Inventory + VAT + AP)
-- [ ] Issues → 2-line entries (COGS + Inventory)
-- [ ] Adjustments map correctly per reason
-- [ ] Transfers appear in informational section only (not journal)
-- [ ] Reconciliation: opening + receipts - COGS ± adjustments = closing
-- [ ] Slow-moving + shrinkage reports (Manager only)
-- [ ] Stock valuation report
-- [ ] Officer accessing this page → 403
-- [ ] Lint + typecheck pass
-- [ ] **Committed & pushed:** branch `feat/phase-7-accounting`
+- [x] `/reports/accounting-export` — month picker, summary cards, journal table, reconciliation
+- [x] CSV download — UTF-8 with BOM, balanced
+- [x] Accounting export for May 2026 — sum debits = sum credits
+- [x] Receipts with VAT → 3-line entries (Inventory + VAT + AP)
+- [x] Issues → 2-line entries (COGS + Inventory)
+- [x] Adjustments map correctly per reason
+- [x] Transfers appear in informational section only (not journal)
+- [x] Reconciliation: opening + receipts - COGS ± adjustments = closing
+- [x] Slow-moving + shrinkage reports (Manager only)
+- [x] Stock valuation report
+- [x] Officer accessing this page → 403
+- [x] Lint + typecheck pass
+- [x] **Committed & pushed:** branch `feat/phase-7-accounting`
 
 ---
 
