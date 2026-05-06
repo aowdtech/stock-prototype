@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — New Stock Issue</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Movements / Stock Issues / New</div>
+      <div>New Stock Issue</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">Doc No: SI-2026-0089 (auto)</div>
+    </div>
+  </div>
+
+  <div class="grid-3-1">
+
+    <div class="flex-col">
+
+      <div class="card">
+        <div class="section-title">Issue details</div>
+        <div class="grid-2">
+          <div>
+            <label>Branch *</label>
+            <select style="width: 100%;" disabled>
+              <option>Branch — Thonglor</option>
+            </select>
+            <div class="faint" style="font-size: 10px; margin-top: 2px;">Locked to your assigned branch.</div>
+          </div>
+          <div>
+            <label>Reason *</label>
+            <select style="width: 100%;">
+              <option>Used in treatment</option>
+              <option>Damaged</option>
+              <option>Expired</option>
+              <option>Sample</option>
+              <option>Internal use</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label>Reference</label>
+            <input type="text" placeholder="e.g. case #2026-1024" style="width: 100%;">
+          </div>
+          <div>
+            <label>Occurred at</label>
+            <input type="date" value="2026-05-06" style="width: 100%;">
+          </div>
+        </div>
+        <div style="margin-top: 8px;">
+          <label>Notes</label>
+          <textarea placeholder="Optional details..."></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Items to issue</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%">Item</th>
+              <th style="width: 28%">Lot (FEFO suggested)</th>
+              <th class="text-right" style="width: 8%">Qty *</th>
+              <th class="text-right" style="width: 14%">Unit cost <span class="faint">[BM]</span></th>
+              <th class="text-right" style="width: 14%">Total <span class="faint">[BM]</span></th>
+              <th style="width: 4%"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" value="Botox 100u" style="width: 100%;"></td>
+              <td>
+                <div style="font-size: 11px; padding: 2px 0;">
+                  <div class="mono" style="font-weight: 500;">BT25092</div>
+                  <div class="faint">Exp 2026-05-13 · 7d · 3 avail</div>
+                </div>
+                <a style="font-size: 10px; color: var(--info); cursor: pointer;">Change lot</a>
+              </td>
+              <td><input type="number" value="2" style="width: 100%; text-align: right;"></td>
+              <td class="text-right tabular muted">8,500.00</td>
+              <td class="text-right tabular">17,000.00</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="Juvederm Voluma 1ml" style="width: 100%;"></td>
+              <td>
+                <div style="font-size: 11px; padding: 2px 0;">
+                  <div class="mono" style="font-weight: 500;">JV25118 <span class="badge badge-warn">OVERRIDE</span></div>
+                  <div class="faint">Exp 2026-05-22 · 16d · 2 avail</div>
+                </div>
+                <a style="font-size: 10px; color: var(--info); cursor: pointer;">Why override</a>
+              </td>
+              <td><input type="number" value="1" style="width: 100%; text-align: right;"></td>
+              <td class="text-right tabular muted">6,200.00</td>
+              <td class="text-right tabular">6,200.00</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="Lidocaine 5% topical" style="width: 100%;"></td>
+              <td>
+                <div style="font-size: 11px; padding: 2px 0;">
+                  <div class="mono" style="font-weight: 500;">LD25099</div>
+                  <div class="faint">Exp 2026-09-20 · 137d · 12 avail</div>
+                </div>
+                <a style="font-size: 10px; color: var(--info); cursor: pointer;">Change lot</a>
+              </td>
+              <td><input type="number" value="1" style="width: 100%; text-align: right;"></td>
+              <td class="text-right tabular muted">380.00</td>
+              <td class="text-right tabular">380.00</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="small" style="margin-top: 8px;">+ Add line</button>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border);">
+          <div class="muted" style="font-size: 11px;">3 items · 4 units</div>
+          <div style="font-size: 14px; font-weight: 500;">Total value: ฿23,580.00</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 6px;">
+        <button>Cancel</button>
+        <button>Save as draft</button>
+        <button class="primary">Submit for approval</button>
+      </div>
+
+    </div>
+
+    <div class="flex-col">
+
+      <div class="card" style="border-color: var(--warn); background: var(--warn-bg);">
+        <div class="section-title" style="color: hsl(38 92% 30%);">⚠ Approval required</div>
+        <div style="font-size: 11px; color: hsl(38 92% 30%); line-height: 1.6;">
+          <div>This issue totals <strong style="font-weight: 500;">฿23,580.00</strong>, exceeding the <strong style="font-weight: 500;">฿3,000</strong> threshold.</div>
+          <div style="margin-top: 6px;">A Branch Manager must approve before stock is deducted.</div>
+          <div style="margin-top: 6px;">You'll get a notification when reviewed.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">FEFO suggestion</div>
+        <div style="font-size: 11px; color: var(--fg-muted); line-height: 1.6;">
+          The system pre-selects the earliest-expiring lot for each item.<br>
+          You overrode the FEFO suggestion on <strong style="color: var(--fg);">Juvederm Voluma</strong> (chose JV25118 instead of JV26032).<br>
+          <strong style="color: var(--warn);">A reason is required.</strong>
+        </div>
+        <textarea style="margin-top: 6px; width: 100%;" placeholder="Reason for overriding FEFO (min 10 chars)...">Patient request: same lot as their previous treatment for consistency.</textarea>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Accounting impact <span class="faint" style="font-weight: 400; font-size: 11px;">[BM only]</span></div>
+        <div style="font-size: 11px; line-height: 1.7;">
+          <table style="font-size: 11px;">
+            <tbody>
+              <tr><td style="padding: 2px 4px;">Dr. COGS (5110)</td><td class="text-right tabular">฿23,580.00</td></tr>
+              <tr><td style="padding: 2px 4px;" class="muted">  Cr. Inventory (1130)</td><td class="text-right tabular">฿23,580.00</td></tr>
+            </tbody>
+          </table>
+          <div class="muted" style="margin-top: 8px;">Posts on approval.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

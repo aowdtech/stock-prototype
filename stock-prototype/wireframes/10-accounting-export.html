@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Accounting Export</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Reports / Accounting Export</div>
+      <div>Accounting Export <span class="faint" style="font-size: 11px; font-weight: 400;">[Manager only]</span></div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">Read-only projection. No GL writes — accountant copies these into PEAK Account or similar.</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Print preview</button>
+      <button class="primary small">Download CSV</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <label style="margin: 0;">Period</label>
+    <select><option>May 2026</option><option>April 2026</option><option>March 2026</option></select>
+    <label style="margin: 0;">Branch</label>
+    <select><option>All branches</option><option>Central Warehouse</option><option>Thonglor</option><option>Asoke</option><option>Central</option></select>
+    <label style="display: flex; align-items: center; gap: 4px; margin: 0;">
+      <input type="checkbox" style="height: auto;"> Group by document
+    </label>
+  </div>
+
+  <div class="kpi-row">
+    <div class="stat-card">
+      <div class="stat-label">Receipts</div>
+      <div class="stat-value">฿1,847,500</div>
+      <div class="stat-hint">23 documents</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">COGS (issues)</div>
+      <div class="stat-value">−฿1,432,200</div>
+      <div class="stat-hint">412 issues</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Adjustments</div>
+      <div class="stat-value">−฿18,400</div>
+      <div class="stat-hint">7 documents</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Net change</div>
+      <div class="stat-value" style="color: var(--ok);">+฿396,900</div>
+      <div class="stat-hint">vs prior period</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-title">Inventory value reconciliation — May 2026</div>
+    <table style="font-size: 12px;">
+      <tbody>
+        <tr><td style="border: 0; padding: 4px 8px;" class="muted">Opening balance (May 1)</td><td style="border: 0; padding: 4px 8px;" class="text-right tabular">฿2,430,500.00</td></tr>
+        <tr><td style="border: 0; padding: 4px 8px;">+ Receipts</td><td style="border: 0; padding: 4px 8px; color: var(--ok);" class="text-right tabular">+฿1,847,500.00</td></tr>
+        <tr><td style="border: 0; padding: 4px 8px;">− COGS (issues to treatment)</td><td style="border: 0; padding: 4px 8px; color: var(--info);" class="text-right tabular">−฿1,432,200.00</td></tr>
+        <tr><td style="border: 0; padding: 4px 8px;">− Inventory loss (write-offs)</td><td style="border: 0; padding: 4px 8px; color: var(--danger);" class="text-right tabular">−฿18,400.00</td></tr>
+        <tr><td style="border: 0; padding: 4px 8px;">± Count variance</td><td style="border: 0; padding: 4px 8px;" class="text-right tabular">+฿2,800.00</td></tr>
+        <tr style="border-top: 1px solid var(--border);"><td style="border: 0; padding: 6px 8px; font-weight: 500;">Closing balance (May 31)</td><td style="border: 0; padding: 6px 8px; font-weight: 500;" class="text-right tabular">฿2,830,200.00</td></tr>
+        <tr><td style="border: 0; padding: 4px 8px;" class="muted">Computed live value</td><td style="border: 0; padding: 4px 8px;" class="text-right tabular muted">฿2,830,200.00 ✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="height: 12px;"></div>
+
+  <div class="card card-tight">
+    <div style="padding: 10px 12px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+      <div class="section-title" style="margin: 0;">Journal entries (preview — first 8 of 412)</div>
+      <button class="small">View all</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Doc</th>
+          <th>Type</th>
+          <th>Branch</th>
+          <th>Account</th>
+          <th>Account name</th>
+          <th class="text-right">Debit</th>
+          <th class="text-right">Credit</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">GR-2026-0512</td>
+          <td><span class="badge badge-ok">RECEIPT</span></td>
+          <td>CWH</td>
+          <td class="mono">1130</td>
+          <td>Inventory</td>
+          <td class="text-right tabular">116,000.00</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="muted">Receive Botox &amp; Juvederm from Allergan</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">GR-2026-0512</td>
+          <td><span class="badge badge-ok">RECEIPT</span></td>
+          <td>CWH</td>
+          <td class="mono">1131</td>
+          <td>VAT Receivable</td>
+          <td class="text-right tabular">8,120.00</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="muted">Input VAT 7% on GR-2026-0512</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">GR-2026-0512</td>
+          <td><span class="badge badge-ok">RECEIPT</span></td>
+          <td>CWH</td>
+          <td class="mono">2110</td>
+          <td>Accounts Payable</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="text-right tabular">124,120.00</td>
+          <td class="muted">Payable to Allergan Thailand</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">SI-2026-0089</td>
+          <td><span class="badge badge-info">ISSUE</span></td>
+          <td>TLR</td>
+          <td class="mono">5110</td>
+          <td>Cost of Goods Sold</td>
+          <td class="text-right tabular">23,580.00</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="muted">Used in treatment</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">SI-2026-0089</td>
+          <td><span class="badge badge-info">ISSUE</span></td>
+          <td>TLR</td>
+          <td class="mono">1130</td>
+          <td>Inventory</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="text-right tabular">23,580.00</td>
+          <td class="muted">Issue from inventory</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">ADJ-2026-0023</td>
+          <td><span class="badge badge-danger">ADJUST</span></td>
+          <td>TLR</td>
+          <td class="mono">5220</td>
+          <td>Inventory Loss — Expired</td>
+          <td class="text-right tabular">4,500.00</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="muted">Write-off Profhilo PF25081</td>
+        </tr>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono" style="font-size: 11px;">ADJ-2026-0023</td>
+          <td><span class="badge badge-danger">ADJUST</span></td>
+          <td>TLR</td>
+          <td class="mono">1130</td>
+          <td>Inventory</td>
+          <td class="text-right tabular muted">0.00</td>
+          <td class="text-right tabular">4,500.00</td>
+          <td class="muted">Reduce inventory</td>
+        </tr>
+        <tr style="background: var(--bg-muted);">
+          <td colspan="6" style="font-weight: 500; padding: 8px;">Period totals</td>
+          <td class="text-right tabular" style="font-weight: 500;">3,298,100.00</td>
+          <td class="text-right tabular" style="font-weight: 500;">3,298,100.00</td>
+          <td class="muted">Balanced ✓</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="height: 12px;"></div>
+
+  <div class="card">
+    <div class="section-title">Transfers (informational only — no GL impact)</div>
+    <table style="font-size: 11px;">
+      <thead>
+        <tr><th>Date</th><th>Doc</th><th>From</th><th>To</th><th class="text-right">Items</th><th class="text-right">Total value</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-05-06</td>
+          <td class="mono">TR-2026-0145</td>
+          <td>CWH</td>
+          <td>Asoke</td>
+          <td class="text-right tabular">3 lines / 1,015 units</td>
+          <td class="text-right tabular">฿89,500.00</td>
+        </tr>
+        <tr>
+          <td>2026-05-04</td>
+          <td class="mono">TR-2026-0144</td>
+          <td>CWH</td>
+          <td>Thonglor</td>
+          <td class="text-right tabular">5 lines / 28 units</td>
+          <td class="text-right tabular">฿156,200.00</td>
+        </tr>
+        <tr>
+          <td>2026-05-02</td>
+          <td class="mono">TR-2026-0143</td>
+          <td>CWH</td>
+          <td>Central</td>
+          <td class="text-right tabular">4 lines / 22 units</td>
+          <td class="text-right tabular">฿98,400.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top: 12px;">
+    <strong style="font-weight: 500;">Notes for accountant:</strong>
+    All amounts in THB. Inventory account (1130) totals match closing balance. VAT (1131) entries are input VAT only — output VAT comes from your POS/treatment system. Transfers are inter-branch moves with no GL impact in this report. Cost basis: weighted average per item per branch.
+  </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Lot &amp; Expiry Tracking</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Inventory / Lot &amp; Expiry</div>
+      <div>Lot &amp; Expiry tracking</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Group by item</button>
+      <button class="small">Print labels</button>
+      <button class="small">Export CSV</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="stat-card" style="background: var(--danger-bg);">
+      <div class="stat-label" style="color: var(--danger);">Expired</div>
+      <div class="stat-value" style="color: var(--danger);">2 lots</div>
+    </div>
+    <div class="stat-card" style="background: var(--warn-bg);">
+      <div class="stat-label" style="color: hsl(38 92% 30%);">Critical (≤ 7 days)</div>
+      <div class="stat-value" style="color: hsl(38 92% 30%);">3 lots</div>
+    </div>
+    <div class="stat-card" style="background: var(--warn-bg);">
+      <div class="stat-label" style="color: hsl(38 92% 30%);">Warning (≤ 30 days)</div>
+      <div class="stat-value" style="color: hsl(38 92% 30%);">7 lots</div>
+    </div>
+    <div class="stat-card" style="background: var(--ok-bg);">
+      <div class="stat-label" style="color: var(--ok);">Healthy (&gt; 90d)</div>
+      <div class="stat-value" style="color: var(--ok);">82 lots</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Search lot number / item..." />
+    <select>
+      <option>All status</option>
+      <option>Expired</option>
+      <option>Critical (≤7d)</option>
+      <option>Warning (≤30d)</option>
+      <option>Healthy</option>
+    </select>
+    <select>
+      <option>All locations</option>
+      <option>Central Warehouse</option>
+      <option>Thonglor</option>
+      <option>Asoke</option>
+      <option>Central</option>
+    </select>
+    <select>
+      <option>Sort: Earliest expiry first (FEFO)</option>
+      <option>Latest expiry first</option>
+      <option>Largest qty first</option>
+    </select>
+  </div>
+
+  <div class="card card-tight">
+    <table>
+      <thead>
+        <tr>
+          <th>Lot No</th>
+          <th>Item</th>
+          <th class="text-right">Qty</th>
+          <th>Mfg date</th>
+          <th>Exp date</th>
+          <th class="text-right">Days left</th>
+          <th>Location</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-danger">
+          <td class="mono" style="font-size: 11px;">PF25081</td>
+          <td>Profhilo 2ml</td>
+          <td class="text-right tabular">1</td>
+          <td>2024-08-01</td>
+          <td style="font-weight: 500;">2026-05-06</td>
+          <td class="text-right" style="font-weight: 500;">EXPIRED</td>
+          <td>Thonglor / Cold</td>
+          <td><button class="small danger">Write-off</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono" style="font-size: 11px;">BT25092</td>
+          <td>Botox 100u</td>
+          <td class="text-right tabular">3</td>
+          <td>2025-09-15</td>
+          <td style="font-weight: 500;">2026-05-13</td>
+          <td class="text-right" style="font-weight: 500;">7d</td>
+          <td>Thonglor / Cold</td>
+          <td><button class="small">Transfer / Use</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono" style="font-size: 11px;">JV25118</td>
+          <td>Juvederm Voluma 1ml</td>
+          <td class="text-right tabular">2</td>
+          <td>2024-11-08</td>
+          <td style="font-weight: 500;">2026-05-22</td>
+          <td class="text-right" style="font-weight: 500;">16d</td>
+          <td>Thonglor / Z-A</td>
+          <td><button class="small">Transfer / Use</button></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">BT26041A</td>
+          <td>Botox 100u</td>
+          <td class="text-right tabular">10</td>
+          <td class="muted">2026-04-12</td>
+          <td>2027-04-12</td>
+          <td class="text-right" style="color: var(--ok); font-weight: 500;">341d</td>
+          <td class="muted">Thonglor / Cold</td>
+          <td><button class="small">Details</button></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">RJ26013</td>
+          <td>Rejuran Healer 2ml</td>
+          <td class="text-right tabular">8</td>
+          <td class="muted">2026-01-20</td>
+          <td>2026-11-02</td>
+          <td class="text-right" style="color: var(--ok); font-weight: 500;">180d</td>
+          <td class="muted">Thonglor / Cold</td>
+          <td><button class="small">Details</button></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">VC26015</td>
+          <td>Vitamin C serum 30ml</td>
+          <td class="text-right tabular">22</td>
+          <td class="muted">2026-01-05</td>
+          <td>2027-01-05</td>
+          <td class="text-right" style="color: var(--ok); font-weight: 500;">244d</td>
+          <td class="muted">Thonglor / Main</td>
+          <td><button class="small">Details</button></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">PF26021</td>
+          <td>Profhilo 2ml</td>
+          <td class="text-right tabular">6</td>
+          <td class="muted">2026-02-20</td>
+          <td>2027-08-20</td>
+          <td class="text-right" style="color: var(--ok); font-weight: 500;">471d</td>
+          <td class="muted">Thonglor / Cold</td>
+          <td><button class="small">Details</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top: 12px;">
+    <strong style="font-weight: 500;">FEFO behavior:</strong>
+    When creating a Stock Issue or Transfer, the system auto-picks the earliest-expiring lot. Stock Officers can override with a written reason. Override rate is tracked as a quality metric.
+  </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+# WIND CLINIC Stock Prototype — Build Progress
+
+> Read this file at the start of every session to know where to resume.
+> Update checkboxes immediately after each phase is committed.
+
+---
+
+## Phase 1 — Foundation
+
+- [ ] Next.js 15 project initialized (TypeScript strict)
+- [ ] shadcn/ui + Tailwind v4 installed and configured
+- [ ] Prisma schema matches `docs/specs/01-domain-model.md` — migration runs clean
+- [ ] `pnpm db:reset` seeds: 4 branches, 32 items, 5 users, reorder rules, 12wk movements
+- [ ] Mock auth: `lib/auth.ts` reads `wind_stock_session` cookie
+- [ ] Layout shell: Sidebar + Topbar render
+- [ ] `/login` — user picker, sets cookie, redirects to `/dashboard`
+- [ ] `/logout` — clears cookie, redirects to `/login`
+- [ ] `/dashboard` — placeholder "Phase 1 — shell ready"
+- [ ] Manager sees Approvals badge + Settings in sidebar; Officer does not
+- [ ] Officer's topbar shows branch locked (no switcher)
+- [ ] `pnpm dev` starts without errors
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-1-foundation`
+
+---
+
+## Phase 2 — Read Paths
+
+- [ ] Dashboard KPIs + recent movements + alerts feed (live DB)
+- [ ] Stock Overview list — filters by category, status, branch (Manager)
+- [ ] URL state survives reload on all filter pages
+- [ ] Lot tracking page — FEFO-ordered, severity colors (expired/critical/warning/healthy)
+- [ ] Item Master list (read-only)
+- [ ] Combined movements ledger with filters
+- [ ] Per-item movement ledger (running balance)
+- [ ] Alerts hub — low-stock + expiring tabs
+- [ ] Reorder Rules view (Manager only, read-only)
+- [ ] Officer sees no cost values — confirmed via DevTools network tab
+- [ ] Pagination works on all list pages
+- [ ] Empty states render when filters yield no results
+- [ ] Write buttons rendered disabled with tooltip "Phase 3+"
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-2-read-paths`
+
+---
+
+## Phase 3 — Receipts & Issues
+
+- [ ] Goods Receipt list, create form, detail page — posts immediately
+- [ ] Creating receipt for new lot: creates Lot + RECEIPT movement + increments stock
+- [ ] Creating receipt for existing lot: adds to existing lot qty
+- [ ] Weighted average cost recomputes: `(oldQty × oldAvg + newQty × newCost) / totalQty`
+- [ ] Stock Issue list, create form, detail page
+- [ ] Issue under ฿3,000 by Officer — auto-posts
+- [ ] Issue over ฿3,000 by Officer — enters PENDING_APPROVAL, no stock change
+- [ ] FEFO picker pre-selects earliest-expiring lot
+- [ ] Officer can override FEFO with reason (reason stored)
+- [ ] Issuing more than available qty returns INSUFFICIENT_STOCK error
+- [ ] Approval inbox (Manager) — badge with count
+- [ ] Manager can approve or reject; approval posts movement
+- [ ] Manager cannot approve own request (UI hidden + server enforced)
+- [ ] Re-validation on approval if stock changed since request
+- [ ] Two simultaneous issues against same balance — one succeeds, one fails cleanly
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-3-receipts-issues`
+
+---
+
+## Phase 4 — Transfers
+
+- [ ] Transfer list, create form (Draft), Ship, Receive screen, Detail page
+- [ ] Draft transfer does not affect stock
+- [ ] Shipping deducts from source
+- [ ] Receiving with matching qty completes transfer + adds to destination
+- [ ] Receiving with lower qty triggers DISCREPANCY; partial qty added to destination
+- [ ] source stock + destination stock + in-transit = original total at every state
+- [ ] Manager resolves discrepancy "Lost in transit" → Adjustment auto-created
+- [ ] Destination average cost recalculates correctly on receive
+- [ ] Transfer does NOT appear in Accounting Export journal table
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-4-transfers`
+
+---
+
+## Phase 5 — Counts
+
+- [ ] Count session list, create page, count screen, review page
+- [ ] New session snapshots `StockOnHand` correctly
+- [ ] Blind toggle hides systemQty in counter UI
+- [ ] Variance >5% or >฿1,000 flags `needsRecount`
+- [ ] Manager review shows variances grouped by recount-needed
+- [ ] Approving session creates Adjustment + AdjustmentLines + posts movements
+- [ ] Rejected lines don't create movements
+- [ ] Standalone Adjustment works through same approval flow
+- [ ] Adjustment requires note (min 20 chars) before submission
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-5-counts`
+
+---
+
+## Phase 6 — Alerts & Recall
+
+- [ ] PO Suggestions page — grouped by supplier, with CSV export
+- [ ] PO Suggestion CSV correct and downloadable
+- [ ] Recall list, create form (Manager), detail page with lot trace
+- [ ] Initiating recall: sets `Lot.status = RECALLED` + creates RecallTrace per branch
+- [ ] Recalled lots excluded from FEFO suggestions
+- [ ] Lot trace returns upstream (supplier/receipt), current (per-branch qty), downstream (issued)
+- [ ] Resolving recall sets status RESOLVED + records resolver + note
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-6-alerts-recall`
+
+---
+
+## Phase 7 — Accounting Export
+
+- [ ] `/reports/accounting-export` — month picker, summary cards, journal table, reconciliation
+- [ ] CSV download — UTF-8 with BOM, balanced
+- [ ] Accounting export for May 2026 — sum debits = sum credits
+- [ ] Receipts with VAT → 3-line entries (Inventory + VAT + AP)
+- [ ] Issues → 2-line entries (COGS + Inventory)
+- [ ] Adjustments map correctly per reason
+- [ ] Transfers appear in informational section only (not journal)
+- [ ] Reconciliation: opening + receipts - COGS ± adjustments = closing
+- [ ] Slow-moving + shrinkage reports (Manager only)
+- [ ] Stock valuation report
+- [ ] Officer accessing this page → 403
+- [ ] Lint + typecheck pass
+- [ ] **Committed & pushed:** branch `feat/phase-7-accounting`
+
+---
+
+## Phase 8 — Polish & Deploy
+
+- [ ] Loading skeletons on every list + detail page
+- [ ] Empty states with primary actions on all pages
+- [ ] Error boundaries on every route group
+- [ ] Toast notifications for all mutations (success / warning / error)
+- [ ] Mobile/tablet: sidebar collapses to drawer, tables scroll horizontally
+- [ ] Vercel project created and linked
+- [ ] Production MariaDB migration ran cleanly
+- [ ] All 5 priority features demonstrable on live URL:
+  - [ ] FEFO
+  - [ ] Multi-branch transfer
+  - [ ] Stock count
+  - [ ] Reorder alerts
+  - [ ] Recall
+- [ ] No `any`, no `// @ts-ignore`, no `console.log` in committed code
+- [ ] Lint + typecheck pass
+- [ ] README updated with run/deploy instructions
+- [ ] **Committed & pushed:** branch `main` (production)

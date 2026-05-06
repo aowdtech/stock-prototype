@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Transfer</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Movements / Transfers / TR-2026-0145</div>
+      <div>Transfer detail</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">From Central Warehouse → Branch Asoke</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Print picking list</button>
+      <button class="primary small">Mark received</button>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-step done">DRAFT</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-step done">SHIPPED</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-step active">IN TRANSIT</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-step">RECEIVED</div>
+    <span class="timeline-arrow">→</span>
+    <div class="timeline-step">COMPLETED</div>
+  </div>
+
+  <div class="grid-3-1" style="margin-top: 12px;">
+
+    <div class="flex-col">
+
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <div class="muted" style="font-size: 11px;">Source</div>
+            <div style="font-weight: 500;">Central Warehouse</div>
+            <div class="faint" style="font-size: 10px;">Shipped 2026-05-06 09:30 by Apinya K.</div>
+          </div>
+          <div>
+            <div class="muted" style="font-size: 11px;">Destination</div>
+            <div style="font-weight: 500;">Branch — Asoke</div>
+            <div class="faint" style="font-size: 10px;">Awaiting receipt by Wanida S.</div>
+          </div>
+          <div>
+            <div class="muted" style="font-size: 11px;">Status</div>
+            <div><span class="badge badge-info">IN TRANSIT</span></div>
+          </div>
+          <div>
+            <div class="muted" style="font-size: 11px;">Total value <span class="faint">[BM]</span></div>
+            <div style="font-weight: 500;">฿42,500.00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-tight">
+        <div style="padding: 10px 12px; border-bottom: 1px solid var(--border);">
+          <div class="section-title" style="margin: 0;">Items shipped</div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Lot</th>
+              <th class="text-right">Qty sent</th>
+              <th class="text-right">Qty received</th>
+              <th class="text-right">Unit cost <span class="faint">[BM]</span></th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Botox 100u</td>
+              <td class="mono" style="font-size: 11px;">BT26041A</td>
+              <td class="text-right tabular">5</td>
+              <td class="text-right tabular faint">—</td>
+              <td class="text-right tabular muted">8,500.00</td>
+              <td><span class="badge badge-info">IN TRANSIT</span></td>
+            </tr>
+            <tr>
+              <td>Profhilo 2ml</td>
+              <td class="mono" style="font-size: 11px;">PF26021</td>
+              <td class="text-right tabular">10</td>
+              <td class="text-right tabular faint">—</td>
+              <td class="text-right tabular muted">4,500.00</td>
+              <td><span class="badge badge-info">IN TRANSIT</span></td>
+            </tr>
+            <tr>
+              <td>Needle 30G ½"</td>
+              <td class="faint">—</td>
+              <td class="text-right tabular">1,000</td>
+              <td class="text-right tabular faint">—</td>
+              <td class="text-right tabular muted">4.00</td>
+              <td><span class="badge badge-info">IN TRANSIT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Receive shipment</div>
+        <div class="muted" style="font-size: 12px; margin-bottom: 8px;">
+          Confirm received quantity for each line. If any line differs, mark as discrepancy.
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="text-right">Sent</th>
+              <th class="text-right">Received</th>
+              <th>Discrepancy?</th>
+              <th>Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Botox 100u <span class="faint mono" style="font-size: 10px;">BT26041A</span></td>
+              <td class="text-right tabular muted">5</td>
+              <td><input type="number" value="5" style="width: 80px; text-align: right;"></td>
+              <td class="muted">—</td>
+              <td><input type="text" placeholder="(optional)" style="width: 100%;"></td>
+            </tr>
+            <tr>
+              <td>Profhilo 2ml <span class="faint mono" style="font-size: 10px;">PF26021</span></td>
+              <td class="text-right tabular muted">10</td>
+              <td><input type="number" value="9" style="width: 80px; text-align: right; border-color: var(--warn); background: var(--warn-bg);"></td>
+              <td><span class="badge badge-warn">SHORT 1</span></td>
+              <td><input type="text" placeholder="Box damaged in transit, 1 unit broken" value="Box damaged in transit, 1 unit broken" style="width: 100%; border-color: var(--warn);"></td>
+            </tr>
+            <tr>
+              <td>Needle 30G ½"</td>
+              <td class="text-right tabular muted">1,000</td>
+              <td><input type="number" value="1000" style="width: 80px; text-align: right;"></td>
+              <td class="muted">—</td>
+              <td><input type="text" placeholder="(optional)" style="width: 100%;"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border);">
+          <div style="font-size: 11px;">
+            <span class="muted">2 of 3 lines confirmed.</span>
+            <span class="warn" style="color: var(--warn); font-weight: 500;"> 1 line will create a discrepancy.</span>
+          </div>
+          <div class="flex-row">
+            <button>Cancel</button>
+            <button class="primary">Confirm receipt</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="flex-col">
+
+      <div class="card">
+        <div class="section-title">Discrepancy preview</div>
+        <div class="alert-item warn" style="margin: 0;">
+          <div class="alert-title">1 line will be flagged</div>
+          <div class="alert-desc">After confirm, the transfer status becomes DISCREPANCY. Manager must resolve.</div>
+        </div>
+        <div style="font-size: 11px; color: var(--fg-muted); line-height: 1.6; margin-top: 8px;">
+          Resolution options for Manager:
+          <ul style="padding-left: 16px; margin-top: 4px;">
+            <li>Mark as lost in transit → creates write-off Adjustment at source.</li>
+            <li>Recount the shipment.</li>
+            <li>Edit received qty.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Movement preview</div>
+        <div style="font-size: 11px; line-height: 1.7;">
+          On confirm:
+          <ul style="padding-left: 16px; margin-top: 4px; color: var(--fg-muted);">
+            <li>Asoke + 5 vial Botox</li>
+            <li>Asoke + 9 syringe Profhilo</li>
+            <li>Asoke + 1000 piece Needle 30G</li>
+          </ul>
+          <div class="faint" style="margin-top: 6px;">Cost basis carries from source's average cost.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

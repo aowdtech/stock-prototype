@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Dashboard</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">— Home —</div>
+      <div>Dashboard</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">Branch — Thonglor · as of 2026-05-06 14:32</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">+ Receive goods</button>
+      <button class="small">+ Stock Issue</button>
+      <button class="small">+ Transfer</button>
+      <button class="small">+ Start count</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="stat-card">
+      <div class="stat-label">Stock value</div>
+      <div class="stat-value">฿2,847,520</div>
+      <div class="stat-hint">Manager view only</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total SKUs</div>
+      <div class="stat-value">147</div>
+      <div class="stat-hint">across 7 categories</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Low stock</div>
+      <div class="stat-value warn">8</div>
+      <div class="stat-hint">items below ROP</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Expiring</div>
+      <div class="stat-value danger">4</div>
+      <div class="stat-hint">within 30 days</div>
+    </div>
+  </div>
+
+  <div class="grid-2-1">
+
+    <div class="card card-tight">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 12px;">
+        <div class="section-title" style="margin: 0;">Recent movements</div>
+        <a class="muted" style="font-size: 11px; cursor: pointer; color: var(--info);">View all →</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Type</th>
+            <th>Item</th>
+            <th class="text-right">Qty</th>
+            <th>By</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="muted">14:28</td>
+            <td><span class="badge badge-ok">RECEIPT</span></td>
+            <td>Botox 100u <span class="faint mono" style="font-size: 10px;">BT26041A</span></td>
+            <td class="text-right tabular">+10 vial</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+          <tr>
+            <td class="muted">13:55</td>
+            <td><span class="badge badge-info">ISSUE</span></td>
+            <td>Juvederm Voluma <span class="faint mono" style="font-size: 10px;">JV25118</span></td>
+            <td class="text-right tabular">−2 syringe</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+          <tr>
+            <td class="muted">11:12</td>
+            <td><span class="badge badge-warn">TRANSFER</span></td>
+            <td>Restylane Lyft <span class="faint">→ Asoke</span></td>
+            <td class="text-right tabular">−5 syringe</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+          <tr>
+            <td class="muted">10:30</td>
+            <td><span class="badge badge-danger">ADJUST</span></td>
+            <td>Profhilo · expired write-off</td>
+            <td class="text-right tabular">−1 syringe</td>
+            <td class="muted">Dr. Suparat</td>
+          </tr>
+          <tr>
+            <td class="muted">09:15</td>
+            <td><span class="badge badge-ok">RECEIPT</span></td>
+            <td>Needle 30G ½"</td>
+            <td class="text-right tabular">+5 box</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+          <tr>
+            <td class="muted">08:42</td>
+            <td><span class="badge badge-info">ISSUE</span></td>
+            <td>Botox 100u <span class="faint mono" style="font-size: 10px;">BT25092</span></td>
+            <td class="text-right tabular">−1 vial</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+          <tr>
+            <td class="muted">08:20</td>
+            <td><span class="badge badge-info">ISSUE</span></td>
+            <td>Lidocaine 5% topical</td>
+            <td class="text-right tabular">−2 bottle</td>
+            <td class="muted">Somchai P.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Alerts</div>
+
+      <div class="alert-item danger">
+        <div class="alert-title">Expired today</div>
+        <div class="alert-desc">Profhilo 2ml · Lot PF25081 · 1 unit</div>
+      </div>
+
+      <div class="alert-item warn">
+        <div class="alert-title">Expiring in 7 days</div>
+        <div class="alert-desc">Botox 100u · Lot BT25092 · 3 vials</div>
+      </div>
+
+      <div class="alert-item warn">
+        <div class="alert-title">Below reorder point</div>
+        <div class="alert-desc">Restylane Lyft · 2 left (ROP: 5)</div>
+      </div>
+
+      <div class="alert-item">
+        <div class="alert-title">Pending transfer</div>
+        <div class="alert-desc">From Central WH · 8 items in transit</div>
+      </div>
+
+      <div class="alert-item warn">
+        <div class="alert-title">Pending approval</div>
+        <div class="alert-desc">SI-2026-0089 · ฿7,400 · awaiting manager</div>
+      </div>
+
+      <div style="text-align: center; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border);">
+        <a style="font-size: 11px; color: var(--info); cursor: pointer;">View all 12 alerts →</a>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

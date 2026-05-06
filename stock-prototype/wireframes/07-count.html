@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Counting Screen</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Stock Count / CNT-2026-0014</div>
+      <div>Counting in progress</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">CYCLE count · Branch Thonglor · Skinbooster category · Started 2026-05-06 09:00 by Somchai P.</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Pause</button>
+      <button class="small">Cancel session</button>
+      <button class="primary small">Submit for approval</button>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="stat-card">
+      <div class="stat-label">Total lines</div>
+      <div class="stat-value">12</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Counted</div>
+      <div class="stat-value">7</div>
+      <div class="stat-hint">5 remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Variance lines</div>
+      <div class="stat-value warn">3</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Recount needed</div>
+      <div class="stat-value danger">2</div>
+      <div class="stat-hint">variance &gt; 5%</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Filter items..." />
+    <select>
+      <option>All lines</option>
+      <option>Not counted</option>
+      <option>Counted</option>
+      <option>Has variance</option>
+      <option>Needs recount</option>
+    </select>
+    <label style="display: flex; align-items: center; gap: 4px; margin: 0;">
+      <input type="checkbox" checked style="height: auto;"> Blind count
+    </label>
+  </div>
+
+  <div class="card card-tight">
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Lot</th>
+          <th class="text-right">System qty <span class="faint">(blind)</span></th>
+          <th class="text-right">Counted qty</th>
+          <th class="text-right">Variance</th>
+          <th class="text-right">Variance value <span class="faint">[BM]</span></th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Profhilo 2ml</td>
+          <td class="mono" style="font-size: 11px;">PF25081</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" value="0" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Saved ✓</td>
+        </tr>
+        <tr>
+          <td>Profhilo 2ml</td>
+          <td class="mono" style="font-size: 11px;">PF26021</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" value="6" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Saved ✓</td>
+        </tr>
+        <tr class="row-warn">
+          <td>Rejuran Healer 2ml</td>
+          <td class="mono" style="font-size: 11px;">RJ26013</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" value="7" style="width: 90px; text-align: right; border-color: var(--warn);"></td>
+          <td class="text-right tabular">−1</td>
+          <td class="text-right tabular">−฿3,800.00</td>
+          <td><span class="badge badge-warn">RECOUNT</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td>Rejuran I 1ml</td>
+          <td class="mono" style="font-size: 11px;">RI26009</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" value="9" style="width: 90px; text-align: right; border-color: var(--warn);"></td>
+          <td class="text-right tabular">+1</td>
+          <td class="text-right tabular">+฿3,200.00</td>
+          <td><span class="badge badge-warn">RECOUNT</span></td>
+        </tr>
+        <tr>
+          <td>Restylane Vital 1ml</td>
+          <td class="mono" style="font-size: 11px;">RV26012</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" value="4" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Saved ✓</td>
+        </tr>
+        <tr>
+          <td>Profhilo 2ml</td>
+          <td class="mono" style="font-size: 11px;">PF26008</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" placeholder="0" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Pending</td>
+        </tr>
+        <tr>
+          <td>Rejuran Healer 2ml</td>
+          <td class="mono" style="font-size: 11px;">RJ25118</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" placeholder="0" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Pending</td>
+        </tr>
+        <tr>
+          <td>Restylane Vital 1ml</td>
+          <td class="mono" style="font-size: 11px;">RV25099</td>
+          <td class="text-right faint">—</td>
+          <td><input type="number" placeholder="0" style="width: 90px; text-align: right;"></td>
+          <td class="text-right tabular faint">—</td>
+          <td class="text-right tabular faint">—</td>
+          <td class="muted">Pending</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="padding: 8px 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
+      <div class="muted">Auto-saves on Tab or Enter. Use keyboard arrows to move.</div>
+      <button class="small">Save all</button>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top: 12px;">
+    <strong style="font-weight: 500;">Blind count mode is ON.</strong>
+    The system quantity is hidden during counting. Variance is calculated when each line is saved. Lines with variance &gt; 5% or &gt; ฿1,000 are flagged for recount before submission.
+  </div>
+
+</main>
+
+</body>
+</html>

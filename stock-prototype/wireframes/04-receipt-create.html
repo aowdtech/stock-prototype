@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — New Goods Receipt</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Movements / Goods Receipts / New</div>
+      <div>Receive goods from supplier</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">Doc No: GR-2026-0512 (auto)</div>
+    </div>
+  </div>
+
+  <div class="grid-3-1">
+
+    <div class="flex-col">
+
+      <div class="card">
+        <div class="section-title">Receipt header</div>
+        <div class="grid-2">
+          <div>
+            <label>PO Number</label>
+            <input type="text" placeholder="e.g. PO-2026-0428" style="width: 100%;">
+          </div>
+          <div>
+            <label>Supplier *</label>
+            <select style="width: 100%;">
+              <option>Allergan Thailand</option>
+              <option>Galderma Thailand</option>
+              <option>Merz Pharma TH</option>
+              <option>IBSA Asia</option>
+              <option>Mediplast Asia</option>
+            </select>
+          </div>
+          <div>
+            <label>Receive date *</label>
+            <input type="date" value="2026-05-06" style="width: 100%;">
+          </div>
+          <div>
+            <label>Destination *</label>
+            <select style="width: 100%;">
+              <option>Central Warehouse / Receiving</option>
+              <option>Branch — Thonglor / Cold storage</option>
+            </select>
+          </div>
+          <div>
+            <label>Invoice No</label>
+            <input type="text" placeholder="INV-12345" style="width: 100%;">
+          </div>
+          <div>
+            <label>Invoice amount (THB)</label>
+            <input type="text" placeholder="0.00" style="width: 100%;">
+          </div>
+        </div>
+        <div class="flex-row" style="margin-top: 8px;">
+          <label style="display: flex; align-items: center; gap: 4px; margin: 0;">
+            <input type="checkbox" checked style="height: auto;"> VAT included (7%)
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Items</div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 22%">Item</th>
+              <th style="width: 12%">Lot No *</th>
+              <th style="width: 12%">Mfg date</th>
+              <th style="width: 12%">Exp date *</th>
+              <th class="text-right" style="width: 8%">Qty *</th>
+              <th class="text-right" style="width: 12%">Unit cost</th>
+              <th class="text-right" style="width: 14%">Total</th>
+              <th style="width: 4%"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" value="Botox 100u" style="width: 100%;"></td>
+              <td><input type="text" value="BT26041A" style="width: 100%;"></td>
+              <td><input type="date" value="2026-04-12" style="width: 100%;"></td>
+              <td><input type="date" value="2027-04-12" style="width: 100%;"></td>
+              <td><input type="number" value="10" style="width: 100%; text-align: right;"></td>
+              <td><input type="number" value="8500" style="width: 100%; text-align: right;"></td>
+              <td class="text-right tabular">85,000.00</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+            <tr>
+              <td><input type="text" value="Juvederm Voluma 1ml" style="width: 100%;"></td>
+              <td><input type="text" value="JV26032" style="width: 100%;"></td>
+              <td><input type="date" value="2026-03-08" style="width: 100%;"></td>
+              <td><input type="date" value="2027-09-08" style="width: 100%;"></td>
+              <td><input type="number" value="5" style="width: 100%; text-align: right;"></td>
+              <td><input type="number" value="6200" style="width: 100%; text-align: right;"></td>
+              <td class="text-right tabular">31,000.00</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="Search item..." style="width: 100%;"></td>
+              <td><input type="text" placeholder="Lot No" style="width: 100%;"></td>
+              <td><input type="date" style="width: 100%;"></td>
+              <td><input type="date" style="width: 100%;"></td>
+              <td><input type="number" placeholder="0" style="width: 100%; text-align: right;"></td>
+              <td><input type="number" placeholder="0.00" style="width: 100%; text-align: right;"></td>
+              <td class="text-right faint">—</td>
+              <td class="text-center"><span style="color: var(--danger); cursor: pointer;">×</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button class="small" style="margin-top: 8px;">+ Add line</button>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; margin-top: 10px; border-top: 1px solid var(--border);">
+          <div class="muted" style="font-size: 11px;">2 items · 15 units</div>
+          <div style="font-size: 14px; font-weight: 500;">Subtotal: ฿116,000.00 · VAT: ฿8,120.00 · Total: ฿124,120.00</div>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 6px;">
+        <button>Cancel</button>
+        <button>Save as draft</button>
+        <button class="primary">Confirm receipt</button>
+      </div>
+
+    </div>
+
+    <div class="flex-col">
+
+      <div class="card">
+        <div class="section-title">Accounting impact <span class="faint" style="font-weight: 400; font-size: 11px;">[BM only]</span></div>
+        <div style="font-size: 11px; line-height: 1.7;">
+          <div style="margin-bottom: 8px;">This receipt will create:</div>
+          <table style="font-size: 11px;">
+            <tbody>
+              <tr><td style="padding: 2px 4px;">Dr. Inventory (1130)</td><td class="text-right tabular">฿116,000.00</td></tr>
+              <tr><td style="padding: 2px 4px;">Dr. VAT Receivable (1131)</td><td class="text-right tabular">฿8,120.00</td></tr>
+              <tr><td style="padding: 2px 4px;" class="muted">  Cr. Accounts Payable (2110)</td><td class="text-right tabular">฿124,120.00</td></tr>
+            </tbody>
+          </table>
+          <div class="muted" style="margin-top: 8px;">Will appear in Accounting Export under <strong style="font-weight: 500;">May 2026</strong>.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Lot conflict check</div>
+        <div class="alert-item warn" style="margin: 0;">
+          <div class="alert-title">Existing lot found</div>
+          <div class="alert-desc">Lot BT26041A exists at Central WH with same expiry. New receipt will add to it.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Receipt help</div>
+        <ul style="font-size: 11px; padding-left: 16px; color: var(--fg-muted); line-height: 1.7;">
+          <li>Lot number is required for items in <strong style="font-weight: 500;">Botox / Filler / Skinbooster / Topical</strong> categories.</li>
+          <li>Expiry must be future-dated.</li>
+          <li>Cold-chain items must be received into a Cold storage zone.</li>
+          <li>Confirm posts immediately — no approval needed for receipts.</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Stock Overview</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Inventory / Stock Overview</div>
+      <div>Stock Overview</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Export CSV</button>
+      <button class="small">+ New Item <span class="faint" style="font-size:9px">[BM]</span></button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Search SKU / name / lot..." />
+    <select>
+      <option>All categories</option>
+      <option>Botulinum Toxin</option>
+      <option>Filler</option>
+      <option>Skinbooster</option>
+      <option>Topical</option>
+      <option>Consumable</option>
+    </select>
+    <select>
+      <option>All status</option>
+      <option>OK</option>
+      <option>Low</option>
+      <option>Out</option>
+      <option>Expiring</option>
+      <option>Expired</option>
+    </select>
+    <select>
+      <option>All branches</option>
+      <option>Central Warehouse</option>
+      <option>Thonglor</option>
+      <option>Central</option>
+      <option>Asoke</option>
+    </select>
+    <label style="display: flex; align-items: center; gap: 4px; margin: 0;">
+      <input type="checkbox" style="height: auto;"> Lot-tracked only
+    </label>
+  </div>
+
+  <div class="card card-tight">
+    <table>
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Name</th>
+          <th>Category</th>
+          <th class="text-right">On hand</th>
+          <th class="text-right">Reserved</th>
+          <th class="text-right">Available</th>
+          <th class="text-right">ROP</th>
+          <th>Status</th>
+          <th>Next expiry</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono" style="font-size: 11px;">BTX-100U</td>
+          <td>Botox 100u <span class="faint" style="font-size: 10px;">· Allergan</span></td>
+          <td class="muted">Botulinum</td>
+          <td class="text-right tabular">12 vial</td>
+          <td class="text-right tabular faint">2</td>
+          <td class="text-right tabular" style="font-weight: 500;">10</td>
+          <td class="text-right tabular faint">5</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td style="font-size: 11px;"><span style="color: var(--warn);">2026-05-13</span> <span class="faint">(7d)</span></td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">DYS-500U</td>
+          <td>Dysport 500u</td>
+          <td class="muted">Botulinum</td>
+          <td class="text-right tabular">6 vial</td>
+          <td class="text-right tabular faint">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">6</td>
+          <td class="text-right tabular faint">3</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="muted" style="font-size: 11px;">2027-02-15</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">JUV-VOL</td>
+          <td>Juvederm Voluma 1ml</td>
+          <td class="muted">Filler</td>
+          <td class="text-right tabular">15 syringe</td>
+          <td class="text-right tabular faint">3</td>
+          <td class="text-right tabular" style="font-weight: 500;">12</td>
+          <td class="text-right tabular faint">8</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="muted" style="font-size: 11px;">2026-05-22 <span class="warn">(16d)</span></td>
+        </tr>
+        <tr class="row-warn">
+          <td class="mono" style="font-size: 11px;">RST-LYFT</td>
+          <td>Restylane Lyft 1ml</td>
+          <td>Filler</td>
+          <td class="text-right tabular">2 syringe</td>
+          <td class="text-right tabular">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">2</td>
+          <td class="text-right tabular">5</td>
+          <td><span class="badge badge-warn">LOW</span></td>
+          <td style="font-size: 11px;">2027-03-10</td>
+        </tr>
+        <tr class="row-danger">
+          <td class="mono" style="font-size: 11px;">PRF-2ML</td>
+          <td>Profhilo 2ml</td>
+          <td>Skinbooster</td>
+          <td class="text-right tabular">1 syringe</td>
+          <td class="text-right tabular">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">1</td>
+          <td class="text-right tabular">3</td>
+          <td><span class="badge badge-danger">EXPIRED</span></td>
+          <td style="font-size: 11px; font-weight: 500;">2026-05-06 (today)</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">RJN-HEAL</td>
+          <td>Rejuran Healer 2ml</td>
+          <td class="muted">Skinbooster</td>
+          <td class="text-right tabular">8 vial</td>
+          <td class="text-right tabular faint">1</td>
+          <td class="text-right tabular" style="font-weight: 500;">7</td>
+          <td class="text-right tabular faint">4</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="muted" style="font-size: 11px;">2026-11-02</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">VTC-SER</td>
+          <td>Vitamin C serum 30ml</td>
+          <td class="muted">Topical</td>
+          <td class="text-right tabular">22 bottle</td>
+          <td class="text-right tabular faint">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">22</td>
+          <td class="text-right tabular faint">15</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="muted" style="font-size: 11px;">2027-01-05</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">LDC-CRM</td>
+          <td>Lidocaine 5% topical 30g</td>
+          <td class="muted">Topical</td>
+          <td class="text-right tabular">12 bottle</td>
+          <td class="text-right tabular faint">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">12</td>
+          <td class="text-right tabular faint">15</td>
+          <td><span class="badge badge-warn">LOW</span></td>
+          <td class="muted" style="font-size: 11px;">2026-09-20</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">NDL-30G</td>
+          <td>Needle 30G ½"</td>
+          <td class="muted">Consumable</td>
+          <td class="text-right tabular">1,200 piece</td>
+          <td class="text-right tabular faint">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">1,200</td>
+          <td class="text-right tabular faint">500</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="faint" style="font-size: 11px;">—</td>
+        </tr>
+        <tr>
+          <td class="mono" style="font-size: 11px;">SYR-1ML</td>
+          <td>Syringe 1ml</td>
+          <td class="muted">Consumable</td>
+          <td class="text-right tabular">800 piece</td>
+          <td class="text-right tabular faint">0</td>
+          <td class="text-right tabular" style="font-weight: 500;">800</td>
+          <td class="text-right tabular faint">300</td>
+          <td><span class="badge badge-ok">OK</span></td>
+          <td class="faint" style="font-size: 11px;">—</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pagination">
+      <div>Showing 10 of 147 items</div>
+      <div class="pagination-controls">
+        <button class="small">‹ Prev</button>
+        <button class="small primary">1</button>
+        <button class="small">2</button>
+        <button class="small">3</button>
+        <button class="small">…</button>
+        <button class="small">15</button>
+        <button class="small">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+</body>
+</html>

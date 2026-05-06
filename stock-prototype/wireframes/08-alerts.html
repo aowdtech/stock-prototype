@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>WIND Stock — Alerts</title>
+<link rel="stylesheet" href="_styles.css">
+</head>
+<body>
+
+<main class="content" style="background: var(--bg-page); min-height: 100vh;">
+
+  <div class="page-title">
+    <div>
+      <div class="breadcrumb">Operations / Alerts</div>
+      <div>Alerts</div>
+      <div class="faint" style="font-size: 11px; font-weight: 400;">12 alerts across 4 branches</div>
+    </div>
+    <div class="page-title-actions">
+      <button class="small">Mark all read</button>
+      <button class="small">Export CSV</button>
+    </div>
+  </div>
+
+  <div class="kpi-row" style="grid-template-columns: repeat(5, 1fr);">
+    <div class="stat-card" style="background: var(--danger-bg);">
+      <div class="stat-label" style="color: var(--danger);">Expired</div>
+      <div class="stat-value" style="color: var(--danger);">2</div>
+    </div>
+    <div class="stat-card" style="background: var(--warn-bg);">
+      <div class="stat-label" style="color: hsl(38 92% 30%);">Expiring (≤30d)</div>
+      <div class="stat-value" style="color: hsl(38 92% 30%);">4</div>
+    </div>
+    <div class="stat-card" style="background: var(--warn-bg);">
+      <div class="stat-label" style="color: hsl(38 92% 30%);">Below ROP</div>
+      <div class="stat-value" style="color: hsl(38 92% 30%);">3</div>
+    </div>
+    <div class="stat-card" style="background: var(--info-bg);">
+      <div class="stat-label" style="color: var(--info);">PO suggested</div>
+      <div class="stat-value" style="color: var(--info);">2</div>
+    </div>
+    <div class="stat-card" style="background: var(--bg-muted);">
+      <div class="stat-label">Discrepancy</div>
+      <div class="stat-value">1</div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" placeholder="Filter alerts..." />
+    <select>
+      <option>All kinds</option>
+      <option>Expired</option>
+      <option>Expiring soon</option>
+      <option>Below ROP</option>
+      <option>PO suggested</option>
+      <option>Discrepancy</option>
+    </select>
+    <select>
+      <option>All branches</option>
+      <option>Central Warehouse</option>
+      <option>Thonglor</option>
+      <option>Asoke</option>
+      <option>Central</option>
+    </select>
+    <select>
+      <option>Sort: Severity (high → low)</option>
+      <option>Branch</option>
+      <option>Item</option>
+    </select>
+  </div>
+
+  <div class="card card-tight">
+    <table>
+      <thead>
+        <tr>
+          <th>Severity</th>
+          <th>Type</th>
+          <th>Item</th>
+          <th>Detail</th>
+          <th>Branch</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-danger">
+          <td><span class="badge badge-danger">CRITICAL</span></td>
+          <td>Expired</td>
+          <td>Profhilo 2ml</td>
+          <td>Lot PF25081 · 1 unit · Exp 2026-05-06</td>
+          <td>Thonglor</td>
+          <td><button class="small danger">Write-off</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">7d</span></td>
+          <td>Expiring</td>
+          <td>Botox 100u</td>
+          <td>Lot BT25092 · 3 vials · Exp 2026-05-13</td>
+          <td>Thonglor</td>
+          <td><button class="small">Transfer / Use</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">16d</span></td>
+          <td>Expiring</td>
+          <td>Juvederm Voluma 1ml</td>
+          <td>Lot JV25118 · 2 syringes · Exp 2026-05-22</td>
+          <td>Thonglor</td>
+          <td><button class="small">Transfer / Use</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">LOW</span></td>
+          <td>Below ROP</td>
+          <td>Restylane Lyft 1ml</td>
+          <td>2 left · ROP 5 · suggested order: 18</td>
+          <td>Thonglor</td>
+          <td><button class="small">Generate PO</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">LOW</span></td>
+          <td>Below ROP</td>
+          <td>Botox 100u</td>
+          <td>4 left · ROP 5 · suggested order: 11</td>
+          <td>Asoke</td>
+          <td><button class="small">Generate PO</button></td>
+        </tr>
+        <tr class="row-danger">
+          <td><span class="badge badge-danger">OUT</span></td>
+          <td>Out of stock</td>
+          <td>Vitamin C serum 30ml</td>
+          <td>0 left · ROP 15 · suggested order: 25</td>
+          <td>Asoke</td>
+          <td><button class="small">Generate PO</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">LOW</span></td>
+          <td>Below ROP</td>
+          <td>Needle 30G ½"</td>
+          <td>350 left · ROP 500 · suggested order: 1,150</td>
+          <td>Asoke</td>
+          <td><button class="small">Generate PO</button></td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-info">INFO</span></td>
+          <td>Pending receive</td>
+          <td>3 items</td>
+          <td>TR-2026-0145 · IN_TRANSIT · from CWH</td>
+          <td>Asoke</td>
+          <td><button class="small">Open</button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">DISC</span></td>
+          <td>Transfer discrepancy</td>
+          <td>Profhilo 2ml</td>
+          <td>TR-2026-0145 · short 1 syringe · awaiting Manager</td>
+          <td>Asoke</td>
+          <td><button class="small">Resolve <span class="faint">[BM]</span></button></td>
+        </tr>
+        <tr class="row-warn">
+          <td><span class="badge badge-warn">PND</span></td>
+          <td>Pending approval</td>
+          <td>Stock Issue ฿7,400</td>
+          <td>SI-2026-0089 · by Somchai P. · 2h ago</td>
+          <td>Thonglor</td>
+          <td><button class="small">Open <span class="faint">[BM]</span></button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+</body>
+</html>
