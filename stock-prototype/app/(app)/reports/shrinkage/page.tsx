@@ -165,7 +165,7 @@ export default async function ShrinkagePage({ searchParams }: Props) {
           <p className="text-xs text-muted-foreground">No shrinkage recorded in this period.</p>
         </div>
       ) : (
-        <div className="rounded-md border">
+        <div className="overflow-x-auto rounded-md border">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b bg-muted/30">

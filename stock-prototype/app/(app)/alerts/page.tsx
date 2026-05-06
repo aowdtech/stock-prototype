@@ -9,6 +9,7 @@ import { daysToExpiry, lotSeverity } from '@/lib/stock'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Button } from '@/components/ui/button'
+import { ShoppingCart, PackageSearch } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = { title: 'Alerts' }
@@ -191,10 +192,17 @@ export default async function AlertsPage({
           {lowStockItems.length === 0 ? (
             <EmptyState
               title="No low-stock items"
-              description="All items are above their reorder point."
+              description="All items are above their reorder point. View PO suggestions to plan ahead."
+              action={
+                <Link href="/alerts/po-suggestions">
+                  <Button size="sm" variant="outline">
+                    <ShoppingCart className="h-4 w-4 mr-1" />View PO Suggestions
+                  </Button>
+                </Link>
+              }
             />
           ) : (
-            <div className="rounded-md border">
+            <div className="overflow-x-auto rounded-md border">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b bg-muted/30">
@@ -274,10 +282,17 @@ export default async function AlertsPage({
           {expiringMapped.length === 0 ? (
             <EmptyState
               title="No expiring lots"
-              description="No lots expire within 30 days."
+              description="No lots expire within 30 days. Check the lots page for full expiry details."
+              action={
+                <Link href="/inventory/lots">
+                  <Button size="sm" variant="outline">
+                    <PackageSearch className="h-4 w-4 mr-1" />View All Lots
+                  </Button>
+                </Link>
+              }
             />
           ) : (
-            <div className="rounded-md border">
+            <div className="overflow-x-auto rounded-md border">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="border-b bg-muted/30">

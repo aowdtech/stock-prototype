@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { getSession } from '@/lib/auth'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
 import { formatDate, formatMoney } from '@/lib/format'
 import Decimal from 'decimal.js'
 
@@ -112,11 +113,17 @@ export default async function AdjustmentsPage({ searchParams }: Props) {
       </form>
 
       {adjustments.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
-          <p className="text-sm">No adjustments found.</p>
-        </div>
+        <EmptyState
+          title="No adjustments found"
+          description="Try adjusting your filters, or create a new stock adjustment."
+          action={
+            <Link href="/movements/adjustments/new">
+              <Button size="sm"><Plus className="h-4 w-4 mr-1" />New Adjustment</Button>
+            </Link>
+          }
+        />
       ) : (
-        <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="overflow-x-auto border border-gray-200 rounded-lg">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>

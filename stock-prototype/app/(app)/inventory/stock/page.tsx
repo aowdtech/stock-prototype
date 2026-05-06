@@ -150,7 +150,7 @@ export default async function StockPage({
         />
       </Suspense>
 
-      <div className="rounded-md border">
+      <div className="overflow-x-auto rounded-md border">
         <table className="w-full text-xs">
           <thead>
             <tr className="border-b bg-muted/30">
@@ -171,7 +171,14 @@ export default async function StockPage({
                 <td colSpan={9} className="py-12">
                   <EmptyState
                     title="No items match these filters"
-                    description="Try adjusting your search or filter criteria."
+                    description="Try adjusting your search or filter criteria, or record a new goods receipt."
+                    action={
+                      <Link href="/movements/receipts/new">
+                        <Button size="sm" variant="outline">
+                          <Plus className="h-4 w-4 mr-1" />Record Receipt
+                        </Button>
+                      </Link>
+                    }
                   />
                 </td>
               </tr>

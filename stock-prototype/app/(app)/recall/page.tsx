@@ -6,6 +6,7 @@ import { getSession } from '@/lib/auth'
 import { formatDate } from '@/lib/format'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { EmptyState } from '@/components/ui/empty-state'
 import { redirect } from 'next/navigation'
 
 export const metadata: Metadata = { title: 'Recall Management — WIND CLINIC Stock' }
@@ -94,11 +95,17 @@ export default async function RecallPage({ searchParams }: Props) {
       </form>
 
       {recalls.length === 0 ? (
-        <div className="rounded-md border border-dashed p-10 text-center">
-          <p className="text-sm text-muted-foreground">No recalls found.</p>
-        </div>
+        <EmptyState
+          title="No recalls found"
+          description="No active recall events. Initiate one when a lot quality issue is identified."
+          action={
+            <Link href="/recall/new">
+              <Button size="sm"><Plus className="h-4 w-4 mr-1" />Initiate Recall</Button>
+            </Link>
+          }
+        />
       ) : (
-        <div className="rounded-md border">
+        <div className="overflow-x-auto rounded-md border">
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b bg-muted/30">

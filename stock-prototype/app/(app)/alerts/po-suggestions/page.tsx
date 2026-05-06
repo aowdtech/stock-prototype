@@ -166,7 +166,7 @@ export default async function PoSuggestionsPage({ searchParams }: Props) {
       ) : (
         <div className="space-y-6">
           {groups.map((group) => (
-            <div key={group.supplierId ?? '__none__'} className="rounded-md border">
+            <div key={group.supplierId ?? '__none__'} className="overflow-x-auto rounded-md border">
               <div className="flex items-center justify-between border-b bg-muted/30 px-3 py-2">
                 <span className="text-xs font-medium">
                   {group.supplierName}

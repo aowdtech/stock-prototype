@@ -128,7 +128,7 @@ export default async function ValuationPage({ searchParams }: Props) {
       ) : (
         <div className="space-y-4">
           {Array.from(byBranch.entries()).map(([bId, group]) => (
-            <div key={bId} className="rounded-md border">
+            <div key={bId} className="overflow-x-auto rounded-md border">
               <div className="flex justify-between border-b bg-muted/30 px-3 py-2">
                 <span className="text-xs font-medium">{group.name}</span>
                 <span className="text-xs font-semibold">{formatMoney(group.subtotal.toFixed(2))}</span>

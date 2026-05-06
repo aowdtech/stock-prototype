@@ -183,7 +183,7 @@ export default async function AccountingExportPage({ searchParams }: Props) {
       </div>
 
       {/* Reconciliation */}
-      <div className="rounded-md border">
+      <div className="overflow-x-auto rounded-md border">
         <div className="border-b bg-muted/30 px-4 py-2">
           <p className="text-xs font-medium">Inventory Reconciliation — {periodLabel}</p>
         </div>
@@ -314,7 +314,7 @@ export default async function AccountingExportPage({ searchParams }: Props) {
       </div>
 
       {/* Transfers — informational */}
-      <details className="rounded-md border">
+      <details className="overflow-x-auto rounded-md border">
         <summary className="flex cursor-pointer items-center gap-2 px-4 py-3 text-xs font-medium select-none hover:bg-muted/20">
           <ChevronDown className="h-3.5 w-3.5" />
           Transfers (informational only — no GL impact) · {transfers.length}

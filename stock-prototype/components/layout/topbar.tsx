@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { formatInTimeZone } from 'date-fns-tz'
 import { Bell } from 'lucide-react'
 import { BranchSwitcher } from './branch-switcher'
+import { MobileNav } from './mobile-nav'
 import type { Session } from '@/lib/auth'
 
 interface TopbarProps {
@@ -24,6 +25,7 @@ export function Topbar({ session }: TopbarProps) {
 
   return (
     <header className="flex h-10 shrink-0 items-center border-b bg-background px-4 gap-3">
+      <MobileNav session={session} />
       <BranchSwitcher session={session} />
 
       <div className="flex-1" />

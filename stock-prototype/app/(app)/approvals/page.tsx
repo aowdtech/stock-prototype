@@ -4,6 +4,7 @@ import { db } from '@/lib/db'
 import { getSession } from '@/lib/auth'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/ui/empty-state'
 import { formatDate, formatMoney } from '@/lib/format'
 
 export const metadata = { title: 'Approvals — WIND CLINIC Stock' }
@@ -122,11 +123,12 @@ export default async function ApprovalsPage({ searchParams }: Props) {
       </div>
 
       {approvals.length === 0 ? (
-        <div className="text-center py-12 text-gray-500">
-          <p className="text-sm">No {status.toLowerCase()} approvals.</p>
-        </div>
+        <EmptyState
+          title={`No ${status.toLowerCase()} approvals`}
+          description={status === 'PENDING' ? 'All caught up — nothing waiting for your review.' : 'No approvals in this status yet.'}
+        />
       ) : (
-        <div className="border border-gray-200 rounded-lg overflow-hidden">
+        <div className="overflow-x-auto border border-gray-200 rounded-lg">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>

@@ -133,10 +133,10 @@
 ## Phase 8 — Polish & Deploy
 
 - [x] Loading skeletons on every list + detail page
-- [ ] Empty states with primary actions on all pages
+- [x] Empty states with primary actions on all pages
 - [x] Error boundaries on every route group
 - [x] Toast notifications for all mutations (success / warning / error)
-- [ ] Mobile/tablet: sidebar collapses to drawer, tables scroll horizontally
+- [x] Mobile/tablet: sidebar collapses to drawer, tables scroll horizontally
 - [ ] Vercel project created and linked
 - [ ] Production MariaDB migration ran cleanly
 - [ ] All 5 priority features demonstrable on live URL:
@@ -147,5 +147,5 @@
   - [ ] Recall
 - [ ] No `any`, no `// @ts-ignore`, no `console.log` in committed code
 - [ ] Lint + typecheck pass
-- [ ] README updated with run/deploy instructions
+- [x] README updated with run/deploy instructions
 - [ ] **Committed & pushed:** branch `main` (production)
