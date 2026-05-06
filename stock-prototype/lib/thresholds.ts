@@ -1,0 +1,11 @@
+import Decimal from 'decimal.js'
+
+export const THRESHOLDS = {
+  ISSUE_REQUIRES_APPROVAL_VALUE: new Decimal(3000),
+  ADJUSTMENT_ALWAYS_REQUIRES_APPROVAL: true,
+  COUNT_VARIANCE_PCT: new Decimal(0.05),
+  COUNT_VARIANCE_VALUE: new Decimal(1000),
+  EXPIRY_NOTICE_DAYS: 90,
+  EXPIRY_WARNING_DAYS: 30,
+  EXPIRY_CRITICAL_DAYS: 7,
+} as const

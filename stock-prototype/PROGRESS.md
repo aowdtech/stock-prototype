@@ -46,22 +46,22 @@
 
 ## Phase 3 — Receipts & Issues
 
-- [ ] Goods Receipt list, create form, detail page — posts immediately
-- [ ] Creating receipt for new lot: creates Lot + RECEIPT movement + increments stock
-- [ ] Creating receipt for existing lot: adds to existing lot qty
-- [ ] Weighted average cost recomputes: `(oldQty × oldAvg + newQty × newCost) / totalQty`
-- [ ] Stock Issue list, create form, detail page
-- [ ] Issue under ฿3,000 by Officer — auto-posts
-- [ ] Issue over ฿3,000 by Officer — enters PENDING_APPROVAL, no stock change
-- [ ] FEFO picker pre-selects earliest-expiring lot
-- [ ] Officer can override FEFO with reason (reason stored)
-- [ ] Issuing more than available qty returns INSUFFICIENT_STOCK error
-- [ ] Approval inbox (Manager) — badge with count
-- [ ] Manager can approve or reject; approval posts movement
-- [ ] Manager cannot approve own request (UI hidden + server enforced)
-- [ ] Re-validation on approval if stock changed since request
-- [ ] Two simultaneous issues against same balance — one succeeds, one fails cleanly
-- [ ] Lint + typecheck pass
+- [x] Goods Receipt list, create form, detail page — posts immediately
+- [x] Creating receipt for new lot: creates Lot + RECEIPT movement + increments stock
+- [x] Creating receipt for existing lot: adds to existing lot qty
+- [x] Weighted average cost recomputes: `(oldQty × oldAvg + newQty × newCost) / totalQty`
+- [x] Stock Issue list, create form, detail page
+- [x] Issue under ฿3,000 by Officer — auto-posts
+- [x] Issue over ฿3,000 by Officer — enters PENDING_APPROVAL, no stock change
+- [x] FEFO picker pre-selects earliest-expiring lot
+- [x] Officer can override FEFO with reason (reason stored)
+- [x] Issuing more than available qty returns INSUFFICIENT_STOCK error
+- [x] Approval inbox (Manager) — badge with count
+- [x] Manager can approve or reject; approval posts movement
+- [x] Manager cannot approve own request (UI hidden + server enforced)
+- [x] Re-validation on approval if stock changed since request
+- [x] Two simultaneous issues against same balance — one succeeds, one fails cleanly
+- [x] Lint + typecheck pass
 - [ ] **Committed & pushed:** branch `feat/phase-3-receipts-issues`
 
 ---
