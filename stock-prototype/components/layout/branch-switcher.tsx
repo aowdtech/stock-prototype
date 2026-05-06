@@ -1,6 +1,5 @@
 'use client'
 
-import { useRouter } from 'next/navigation'
 import { Building2 } from 'lucide-react'
 import type { Session } from '@/lib/auth'
 

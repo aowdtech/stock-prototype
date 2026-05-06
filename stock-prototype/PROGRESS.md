@@ -26,21 +26,21 @@
 
 ## Phase 2 — Read Paths
 
-- [ ] Dashboard KPIs + recent movements + alerts feed (live DB)
-- [ ] Stock Overview list — filters by category, status, branch (Manager)
-- [ ] URL state survives reload on all filter pages
-- [ ] Lot tracking page — FEFO-ordered, severity colors (expired/critical/warning/healthy)
-- [ ] Item Master list (read-only)
-- [ ] Combined movements ledger with filters
-- [ ] Per-item movement ledger (running balance)
-- [ ] Alerts hub — low-stock + expiring tabs
-- [ ] Reorder Rules view (Manager only, read-only)
-- [ ] Officer sees no cost values — confirmed via DevTools network tab
-- [ ] Pagination works on all list pages
-- [ ] Empty states render when filters yield no results
-- [ ] Write buttons rendered disabled with tooltip "Phase 3+"
-- [ ] Lint + typecheck pass
-- [ ] **Committed & pushed:** branch `feat/phase-2-read-paths`
+- [x] Dashboard KPIs + recent movements + alerts feed (live DB)
+- [x] Stock Overview list — filters by category, status, branch (Manager)
+- [x] URL state survives reload on all filter pages
+- [x] Lot tracking page — FEFO-ordered, severity colors (expired/critical/warning/healthy)
+- [x] Item Master list (read-only)
+- [x] Combined movements ledger with filters
+- [x] Per-item movement ledger (running balance) — via /inventory/stock/[itemId]
+- [x] Alerts hub — low-stock + expiring tabs
+- [x] Reorder Rules view (Manager only, read-only)
+- [x] Officer sees no cost values — confirmed via API test
+- [x] Pagination works on all list pages
+- [x] Empty states render when filters yield no results
+- [x] Write buttons rendered disabled with tooltip "Phase 3+"
+- [x] Lint + typecheck pass
+- [x] **Committed & pushed:** branch `feat/phase-2-read-paths`
 
 ---
 

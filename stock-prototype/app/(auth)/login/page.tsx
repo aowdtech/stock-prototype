@@ -2,9 +2,6 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { Metadata } from 'next'
-
-export const metadata: Metadata = { title: 'Sign in' }
 
 const SEEDED_USERS = [
   { email: 'manager@wind.local', label: 'Dr. Suparat M. — Branch Manager' },
